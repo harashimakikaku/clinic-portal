@@ -25,6 +25,7 @@ type ConsultRequest = {
   category: string
   requester_name: string
   patient_name: string | null
+  patient_id: string | null
   content: string
   urgency: string
   status: string
@@ -35,6 +36,7 @@ const initForm = {
   category: 'general',
   requester_name: '',
   patient_name: '',
+  patient_id: '',
   patient_age: '',
   patient_gender: '',
   birthdate: '',
@@ -93,6 +95,7 @@ export default function ConsultPage() {
       category: form.category,
       requester_name: form.requester_name,
       patient_name: form.patient_name || null,
+      patient_id: form.patient_id || null,
       patient_age: form.patient_age ? parseInt(form.patient_age) : null,
       patient_gender: form.patient_gender || null,
       birthdate: form.birthdate || null,
@@ -116,7 +119,7 @@ export default function ConsultPage() {
     })
 
     setShowForm(false)
-    setForm({ ...initForm, requester_name: userName })
+    setForm({ ...initForm, requester_name: userName, patient_id: '' })
     await loadData()
   }
 
@@ -183,6 +186,11 @@ export default function ConsultPage() {
                   <input value={form.patient_name} onChange={e => setForm(f => ({ ...f, patient_name: e.target.value }))}
                     placeholder="任意" className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
                 </div>
+              </div>
+              <div>
+                <label className="block text-xs text-gray-500 mb-1">患者ID</label>
+                <input value={form.patient_id} onChange={e => setForm(f => ({ ...f, patient_id: e.target.value }))}
+                  placeholder="カルテ番号など（任意）" className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
               </div>
 
               {/* 内科・精神科コンサル専用 */}
@@ -388,6 +396,7 @@ export default function ConsultPage() {
                   <div className="text-xs text-gray-400 mt-1">
                     依頼者：{r.requester_name}
                     {r.patient_name && ` ／ 患者：${r.patient_name}`}
+                    {r.patient_id && ` ／ ID：${r.patient_id}`}
                     {' ／ '}{new Date(r.created_at).toLocaleDateString('ja-JP', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' })}
                   </div>
                 </div>

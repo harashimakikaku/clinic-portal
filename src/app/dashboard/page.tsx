@@ -1,4 +1,5 @@
 import { createClient } from '@/lib/supabase/server'
+import ClockDisplay from './ClockDisplay'
 
 const modules = [
   {
@@ -39,7 +40,8 @@ const modules = [
     iconColor: 'text-red-500',
   },
   {
-    href: '/dashboard/visit-records',
+    href: 'https://docs.google.com/spreadsheets/d/1Tkz66Hrbg29yd8gNjJMceF0EhXMghyY2ntI0FgfG1Mg/edit?gid=0#gid=0',
+    external: true,
     label: '往診記録',
     desc: '往診記録のスプレッドシート',
     icon: (
@@ -94,17 +96,13 @@ export default async function DashboardPage() {
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
 
-  const now = new Date()
-  const dateStr = now.toLocaleDateString('ja-JP', { month: 'numeric', day: 'numeric', weekday: 'short' })
-  const timeStr = now.toLocaleTimeString('ja-JP', { hour: '2-digit', minute: '2-digit' })
-
   return (
     <div className="min-h-screen bg-gray-50">
       {/* ヘッダー */}
       <div className="bg-white border-b border-gray-200 px-6 py-5 text-center">
         <h1 className="text-2xl font-bold text-gray-900">Dr.force 業務ポータル</h1>
         <p className="text-sm text-gray-400 mt-1">各システムにアクセスできます</p>
-        <p className="text-sm text-blue-500 mt-0.5">{dateStr} {timeStr}</p>
+        <ClockDisplay />
       </div>
 
       {/* モジュールグリッド */}
@@ -114,6 +112,7 @@ export default async function DashboardPage() {
             <a
               key={mod.href}
               href={mod.href}
+              {...('external' in mod && mod.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
               className="bg-white rounded-2xl border border-gray-200 p-6 hover:shadow-md hover:border-gray-300 transition-all group"
             >
               <div className={`w-14 h-14 rounded-2xl ${mod.iconBg} ${mod.iconColor} flex items-center justify-center mb-4`}>
